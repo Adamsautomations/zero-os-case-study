@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1180" width="1600" height="1180" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <defs>
+    <radialGradient id="lift" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#F5F6F7"/>
+      <stop offset="100%" stop-color="#EEEFF2"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.1" fill="#181F2F" opacity="0.05"/>
+    </pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#9AA2B1"/>
+    </marker>
+    <marker id="arc" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1D4FD7"/>
+    </marker>
+    <filter id="sh" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#181F2F" flood-opacity="0.07"/>
+    </filter>
+    <filter id="shl" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="14" flood-color="#181F2F" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1180" fill="url(#lift)"/>
+  <rect width="1600" height="1180" fill="url(#dots)"/>
+
+  <!-- ─────────── TITLE ─────────── -->
+  <text x="80" y="62" font-size="12" font-weight="600" letter-spacing="2.2" fill="#1D4FD7">AGENTIC SYSTEMS · ENGINEERING</text>
+  <text x="80" y="104" font-size="34" font-weight="640" fill="#181F2F">Agent execution architecture</text>
+  <text x="80" y="134" font-size="15" fill="#5A6478">Every path from a model decision to a database mutation — and what stands in the way.</text>
+
+  <!-- ─────────── BACKSTOP 1 · HONESTY ─────────── -->
+  <rect x="80" y="172" width="1440" height="56" rx="10" fill="#FFFFFF" fill-opacity="0.72" stroke="#C9CEDA" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="104" y="196" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#8B93A3">BACKSTOP 1</text>
+  <text x="104" y="215" font-size="13.5" font-weight="600" fill="#181F2F">Honesty layer</text>
+  <text x="248" y="207" font-size="13" fill="#5A6478">Always-sent system prompt — state only tool-derived facts · say “there is no data” on empty reads · never fake success</text>
+
+  <!-- ─────────── MODEL ─────────── -->
+  <rect x="550" y="266" width="500" height="76" rx="12" fill="#181F2F" filter="url(#shl)"/>
+  <text x="800" y="298" font-size="17" font-weight="640" fill="#FFFFFF" text-anchor="middle">MODEL</text>
+  <text x="800" y="320" font-size="12" fill="#FFFFFF" fill-opacity="0.68" text-anchor="middle">model-agnostic · swappable per agent · no module imports an LLM SDK</text>
+
+  <path d="M760,342 C640,362 500,362 420,392" fill="none" stroke="#9AA2B1" stroke-width="1.6" marker-end="url(#ar)"/>
+  <path d="M840,342 C960,362 1100,362 1180,392" fill="none" stroke="#9AA2B1" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="592" y="356" font-size="11.5" font-weight="600" fill="#8B93A3" text-anchor="middle">reads</text>
+  <text x="1008" y="356" font-size="11.5" font-weight="600" fill="#8B93A3" text-anchor="middle">acts</text>
+
+  <!-- ─────────── READ RAIL ─────────── -->
+  <rect x="80" y="400" width="680" height="400" rx="14" fill="#FFFFFF" fill-opacity="0.5" stroke="#DCE0E7" stroke-width="1.2"/>
+  <text x="112" y="434" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#8B93A3">READ RAIL</text>
+  <text x="112" y="456" font-size="15.5" font-weight="620" fill="#181F2F">The model never sees raw PII</text>
+
+  <rect x="112" y="478" width="616" height="62" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="132" y="503" font-size="13.5" font-weight="600" fill="#181F2F">Catalog entity</text>
+  <text x="132" y="523" font-size="12" fill="#5A6478">Deny-by-default column whitelist, derived from the schema</text>
+
+  <rect x="112" y="556" width="616" height="62" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="132" y="581" font-size="13.5" font-weight="600" fill="#181F2F">Dropped before the model sees anything</text>
+  <text x="132" y="601" font-size="12" fill="#5A6478">*Enc columns · JSON blobs · secret · token · iban · salary · nationalid</text>
+
+  <rect x="112" y="634" width="616" height="62" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="132" y="659" font-size="13.5" font-weight="600" fill="#181F2F">Server-side SQL does the maths</text>
+  <text x="132" y="679" font-size="12" fill="#5A6478">count · aggregate · groupBy · dateRange — never computed by the model</text>
+
+  <rect x="112" y="712" width="616" height="62" rx="10" fill="#FFFFFF" stroke="#1D4FD7" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="132" y="737" font-size="13.5" font-weight="640" fill="#1D4FD7">Safe columns + finished numbers</text>
+  <text x="132" y="757" font-size="12" fill="#5A6478">Build-time test fails the deploy if any entity exposes a secret column</text>
+
+  <!-- ─────────── WRITE RAIL ─────────── -->
+  <rect x="840" y="400" width="680" height="400" rx="14" fill="#FFFFFF" fill-opacity="0.5" stroke="#DCE0E7" stroke-width="1.2"/>
+  <text x="872" y="434" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#8B93A3">WRITE RAIL</text>
+  <text x="872" y="456" font-size="15.5" font-weight="620" fill="#181F2F">One typed, gated, logged entrypoint</text>
+
+  <rect x="872" y="478" width="300" height="62" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="892" y="503" font-size="13" font-weight="600" fill="#181F2F">Assistant gate · a human drives</text>
+  <text x="892" y="523" font-size="11.5" fill="#5A6478">cautious · autonomous · read-only</text>
+
+  <rect x="1188" y="478" width="300" height="62" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="1208" y="503" font-size="13" font-weight="600" fill="#181F2F">Agent trust gate · no human</text>
+  <text x="1208" y="523" font-size="11.5" fill="#5A6478">supervised · autonomous · restricted</text>
+
+  <text x="1180" y="560" font-size="11.5" font-weight="600" fill="#8B93A3" text-anchor="middle">payments + bulk always require an org admin · risk tags = declared ∪ inferred from name</text>
+
+  <rect x="872" y="572" width="616" height="54" rx="10" fill="#FFFFFF" stroke="#248252" stroke-width="1.6" filter="url(#sh)"/>
+  <text x="892" y="594" font-size="13" font-weight="640" fill="#248252">Approval queue</text>
+  <text x="892" y="613" font-size="11.5" fill="#5A6478">Diff-previewed rows · approve &amp; run or deny · auto-expires to rejection after 7 days</text>
+
+  <rect x="872" y="644" width="616" height="110" rx="12" fill="#181F2F" filter="url(#shl)"/>
+  <text x="1180" y="678" font-size="18" font-weight="640" fill="#FFFFFF" text-anchor="middle">invokeSkill()</text>
+  <text x="1180" y="700" font-size="11.5" fill="#FFFFFF" fill-opacity="0.62" text-anchor="middle">the sole path from model to mutation — a fixed pipeline no skill can reorder</text>
+  <rect x="896" y="714" width="568" height="26" rx="7" fill="#FFFFFF" fill-opacity="0.09"/>
+  <text x="1180" y="731" font-size="12" font-weight="600" letter-spacing="0.2" fill="#FFFFFF" fill-opacity="0.9" text-anchor="middle">lookup → validate in → trust gate → handler → validate out → log</text>
+
+  <text x="1180" y="777" font-size="11.5" fill="#8B93A3" text-anchor="middle">Zod in / Zod out · sensitivity per skill · one invocation row: actor, args, duration, cost</text>
+
+  <!-- ─────────── CONVERGE → POSTGRES ─────────── -->
+  <path d="M420,800 C420,842 620,846 700,872" fill="none" stroke="#9AA2B1" stroke-width="1.6" marker-end="url(#ar)"/>
+  <path d="M1180,800 C1180,842 980,846 900,872" fill="none" stroke="#9AA2B1" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="600" y="866" width="400" height="74" rx="12" fill="#FFFFFF" stroke="#C9CEDA" stroke-width="1.4" filter="url(#sh)"/>
+  <text x="800" y="895" font-size="16" font-weight="640" fill="#181F2F" text-anchor="middle">POSTGRES</text>
+  <text x="800" y="917" font-size="12" fill="#5A6478" text-anchor="middle">org-scoped tables · encrypted columns · one key per module</text>
+
+  <!-- ─────────── BACKSTOP 2 · RLS ─────────── -->
+  <rect x="80" y="966" width="1440" height="56" rx="10" fill="#FFFFFF" fill-opacity="0.72" stroke="#C9CEDA" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="104" y="990" font-size="10.5" font-weight="700" letter-spacing="1.5" fill="#8B93A3">BACKSTOP 2</text>
+  <text x="104" y="1009" font-size="13.5" font-weight="600" fill="#181F2F">Row-level security</text>
+  <text x="248" y="1001" font-size="13" fill="#5A6478">ENABLE + FORCE on every org-scoped table · unset context ⇒ zero rows, rejected writes — fail-closed, independent of application code</text>
+
+  <!-- ─────────── EVENT BACKBONE ─────────── -->
+  <text x="80" y="1064" font-size="10.5" font-weight="700" letter-spacing="1.6" fill="#8B93A3">EVENT BACKBONE</text>
+  <text x="222" y="1064" font-size="12.5" fill="#5A6478">emitEvent runs in the same transaction as the mutation — no commit, no event</text>
+
+  <rect x="80" y="1078" width="196" height="58" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="178" y="1102" font-size="13" font-weight="620" fill="#181F2F" text-anchor="middle">Outbox</text>
+  <text x="178" y="1121" font-size="11" fill="#5A6478" text-anchor="middle">written inside the tx</text>
+
+  <path d="M282,1107 L316,1107" fill="none" stroke="#9AA2B1" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="322" y="1078" width="290" height="58" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="467" y="1102" font-size="13" font-weight="620" fill="#181F2F" text-anchor="middle">Dispatcher</text>
+  <text x="467" y="1121" font-size="11" fill="#5A6478" text-anchor="middle">LISTEN/NOTIFY + 30s poll · conditional-UPDATE claim</text>
+
+  <path d="M618,1107 L652,1107" fill="none" stroke="#9AA2B1" stroke-width="1.6" marker-end="url(#ar)"/>
+
+  <rect x="658" y="1078" width="266" height="58" rx="10" fill="#FFFFFF" stroke="#D8DBE1" filter="url(#sh)"/>
+  <text x="791" y="1102" font-size="13" font-weight="620" fill="#181F2F" text-anchor="middle">pg-boss</text>
+  <text x="791" y="1121" font-size="11" fill="#5A6478" text-anchor="middle">durable · at-least-once · retry w/ backoff</text>
+
+  <path d="M930,1107 L964,1107" fill="none" stroke="#1D4FD7" stroke-width="1.6" marker-end="url(#arc)"/>
+
+  <rect x="970" y="1078" width="550" height="58" rx="10" fill="#FFFFFF" stroke="#1D4FD7" stroke-width="1.5" filter="url(#sh)"/>
+  <text x="1245" y="1102" font-size="13" font-weight="640" fill="#1D4FD7" text-anchor="middle">Recipes · Monitors · Agents</text>
+  <text x="1245" y="1121" font-size="11" fill="#5A6478" text-anchor="middle">durable state machine · append-only step log · re-run from the failed step · version-pinned</text>
+</svg>
