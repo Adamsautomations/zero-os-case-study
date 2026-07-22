@@ -8,6 +8,11 @@ Architected and built solo. Running in production.
 > **[five annotated code excerpts](zero-os-code-snippets.md)** from the parts that
 > carry the security model.
 >
+> The capability layer described below has since been generalised into a standalone,
+> installable, MIT-licensed library with 50 tests you can run —
+> **[zero-guard](https://github.com/Adamsautomations/zero-guard)**. If you want to see
+> the design executing rather than described, start there.
+>
 > ~334,000 lines of strict TypeScript across 28 modules, 149 SQL migrations,
 > ~3,500 commits since August 2025.
 
@@ -301,6 +306,15 @@ export. This is the lever that keeps a 28-module platform maintainable by one pe
   past that one bug: a value that only ever feeds a UI label looks identical to a value
   that enforces a rule. Worth an audit of every other `expiresAt`-shaped column in the
   schema, since nothing structural stopped this one.
+- **Extracting the capability layer into [zero-guard](https://github.com/Adamsautomations/zero-guard)
+  and writing unit tests against it surfaced two more of exactly this shape** — bugs a type
+  checker cannot see. `invokeSkill` returned an invocation id of `''` with a comment claiming
+  it was "filled in below"; nothing filled it in, so every invocation was unlinkable to its
+  run. And the catalog's searchable-column heuristic anchored on `(^|_)`, matching `full_name`
+  but not `fullName` — so with camelCase keys, every compound name column was silently absent
+  from the assistant's search. Both fixed. The recurring theme is the whole reason the tests
+  exist: the failures that survive a type system are the ones where the code runs fine and
+  quietly does the wrong thing.
 
 ---
 
